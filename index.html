@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Willshoes- Ca làm việc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f5f1ea;
+    --bg-paper: #faf7f1;
+    --ink: #1a1814;
+    --ink-soft: #5c5751;
+    --ink-muted: #8a857d;
+    --line: #d9d2c5;
+    --line-soft: #e8e2d4;
+    --accent: #c2410c;
+    --accent-soft: #fdba74;
+    --ok: #15803d;
+    --ok-soft: #bbf7d0;
+    --warn: #b45309;
+    --warn-soft: #fde68a;
+    --err: #b91c1c;
+    --err-soft: #fecaca;
+    --emp1: #0e7490;
+    --emp2: #7c2d12;
+    --emp3: #4338ca;
+    --emp4: #166534;
+    --emp5: #9d174d;
+    --emp6: #854d0e;
+    --emp7: #1e3a8a;
+    --emp8: #6b21a8;
+    --shadow: 0 1px 0 rgba(0,0,0,.04), 0 8px 24px -8px rgba(40,30,20,.12);
+  }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      radial-gradient(rgba(0,0,0,.025) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+  #app { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 18px 24px 40px; }
+
+  /* HEADER */
+  header.topbar {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding-bottom: 14px; border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+  .brand {
+    font-family: 'Fraunces', serif; font-weight: 900;
+    font-size: 28px; letter-spacing: -.02em;
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .brand-mark {
+    display: inline-block; width: 12px; height: 12px;
+    background: var(--accent); border-radius: 2px;
+    transform: translateY(-2px);
+  }
+  .brand sup { font-family:'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0; }
+  .tabs { display: flex; gap: 2px; }
+  .tab {
+    padding: 8px 14px; border: 1px solid var(--line); background: var(--bg-paper);
+    font-family: inherit; font-size: 12px; font-weight: 600; color: var(--ink-soft);
+    cursor: pointer; letter-spacing: .02em; text-transform: uppercase;
+    transition: all .15s;
+  }
+  .tab + .tab { border-left: none; }
+  .tab:hover { background: white; color: var(--ink); }
+  .tab.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* PANELS */
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn .25s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .section-title {
+    font-family: 'Fraunces', serif; font-weight: 700;
+    font-size: 13px; text-transform: uppercase; letter-spacing: .15em;
+    color: var(--ink-muted); margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg);
+    font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: all .15s; border-radius: 0;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px -4px rgba(0,0,0,.3); }
+  .btn:active { transform: translateY(0); }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: var(--bg); }
+  .btn.accent { background: var(--accent); border-color: var(--accent); }
+  .btn.accent:hover { background: #9a3412; border-color: #9a3412; }
+  .btn.danger { background: var(--err); border-color: var(--err); }
+  .btn.sm { padding: 5px 9px; font-size: 11px; }
+  .btn.tiny { padding: 3px 7px; font-size: 10px; }
+  .btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+  /* INPUTS */
+  input[type=text], input[type=month], textarea, select {
+    width: 100%; padding: 9px 12px; border: 1px solid var(--line); background: var(--bg-paper);
+    font-family: inherit; font-size: 14px; color: var(--ink); border-radius: 0;
+    transition: border-color .15s;
+  }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--ink); }
+  textarea { resize: vertical; min-height: 80px; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+  label.field { display: block; margin-bottom: 12px; }
+  label.field > span { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-muted); margin-bottom: 4px; }
+
+  /* DASHBOARD CALENDAR */
+  .dash-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px; gap: 16px; flex-wrap: wrap;
+  }
+  .month-nav { display: flex; align-items: center; gap: 10px; }
+  .month-label { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; min-width: 180px; }
+  .legend { display: flex; gap: 14px; font-size: 11px; color: var(--ink-soft); flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+  .calendar-wrap { background: var(--bg-paper); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .calendar {
+    display: grid;
+    grid-template-columns: 90px repeat(7, 1fr);
+    border-collapse: collapse;
+  }
+  .cal-head {
+    padding: 10px 8px; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .08em; text-align: center; background: var(--ink); color: var(--bg);
+    border-right: 1px solid rgba(255,255,255,.1);
+  }
+  .cal-head:last-child { border-right: none; }
+  .cal-head.day-label { font-family: 'Fraunces', serif; font-size: 12px; font-weight: 700; }
+  .cal-head.day-label span.num { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; opacity: .7; font-weight: 400; margin-top: 2px; }
+  .cal-head.today { background: var(--accent); }
+  .cal-shift-label {
+    padding: 8px 10px; background: var(--bg); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    font-size: 11px; font-weight: 600;
+  }
+  .cal-shift-label .shift-name { font-family: 'Fraunces', serif; font-size: 14px; font-weight: 700; display: block; }
+  .cal-shift-label .shift-time { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-muted); margin-top: 2px; }
+
+  .cal-cell {
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 6px; min-height: 78px;
+    display: flex; flex-direction: column; gap: 4px;
+    position: relative;
+    background: var(--bg-paper);
+  }
+  .cal-cell.today { background: #fef9ef; }
+  .cal-cell:last-child { border-right: none; }
+  .cal-cell.empty-warn::before {
+    content: '⚠'; position: absolute; top: 4px; right: 6px;
+    color: var(--err); font-size: 14px; font-weight: 700;
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 6px; font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700;
+    border: 1px solid; background: white;
+    width: fit-content; cursor: pointer;
+    transition: all .12s;
+  }
+  .chip:hover { transform: scale(1.05); }
+  .chip.planned { opacity: .55; border-style: dashed; }
+  .chip.working { box-shadow: 0 0 0 2px rgba(21,128,61,.2); }
+  .chip.done { background: var(--ok); color: white; border-color: var(--ok); }
+  .chip.done::after { content: '✓'; }
+  .chip .init { letter-spacing: 0; }
+
+  /* CHECK-IN PANEL */
+  .checkin-bar {
+    display: grid; grid-template-columns: 1fr 1fr 1fr auto auto; gap: 10px;
+    align-items: end; padding: 12px; margin-top: 14px;
+    background: var(--ink); color: var(--bg); border: 1px solid var(--ink);
+  }
+  .checkin-bar label.field > span { color: rgba(255,255,255,.7); }
+  .checkin-bar select, .checkin-bar input { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); color: var(--bg); }
+  .checkin-bar select option { color: var(--ink); }
+  .checkin-bar .btn { background: var(--accent); border-color: var(--accent); }
+  .checkin-bar .btn.danger { background: var(--err); border-color: var(--err); }
+  .checkin-bar .btn:hover { background: #9a3412; }
+  .checkin-bar .btn.danger:hover { background: #991b1b; }
+
+  /* WARNINGS */
+  .warning-list { margin-top: 12px; }
+  .warn-card {
+    padding: 8px 12px; background: var(--warn-soft); border-left: 3px solid var(--warn);
+    font-size: 12px; margin-bottom: 6px;
+  }
+  .warn-card.err { background: var(--err-soft); border-left-color: var(--err); }
+  .warn-card .key { font-weight: 700; }
+
+  /* EMPLOYEE TAB */
+  .grid-2 { display: grid; grid-template-columns: 380px 1fr; gap: 24px; }
+  .card {
+    background: var(--bg-paper); border: 1px solid var(--line); padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .emp-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .emp-row {
+    display: grid; grid-template-columns: 38px 1fr auto; gap: 12px; align-items: center;
+    padding: 10px 12px; border: 1px solid var(--line); background: var(--bg-paper);
+  }
+  .emp-avatar {
+    width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+    color: white; font-family: 'Fraunces', serif; font-size: 17px; font-weight: 800;
+    border-radius: 2px;
+  }
+  .emp-meta { display: flex; flex-direction: column; }
+  .emp-name { font-weight: 600; }
+  .emp-stats { font-size: 11px; color: var(--ink-muted); font-family: 'JetBrains Mono', monospace; }
+
+  /* REGISTER TAB - VISUAL GRID */
+  .reg-toolbar {
+    display: flex; gap: 16px; align-items: flex-end; margin-bottom: 14px;
+    padding: 14px 16px; background: var(--bg-paper); border: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .reg-toolbar-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .reg-legend {
+    display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; color: var(--ink-soft);
+    margin-bottom: 10px;
+  }
+  .reg-cell-demo {
+    display: inline-block; width: 14px; height: 14px; vertical-align: middle;
+    margin-right: 4px; border: 1px solid var(--line);
+  }
+  .reg-cell-demo.own { background: var(--ink); border-color: var(--ink); }
+  .reg-cell-demo.other { background: var(--bg-paper); position: relative; }
+  .reg-cell-demo.other::after { content: 'B'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 700; color: var(--ink-muted); }
+  .reg-cell-demo.full { background: var(--err-soft); border-color: var(--err); }
+  .reg-cell-demo.conflict { background: var(--warn-soft); border-color: var(--warn); }
+
+  .month-grid-wrap {
+    background: var(--bg-paper); border: 1px solid var(--line);
+    overflow-x: auto; box-shadow: var(--shadow);
+  }
+  .month-grid {
+    display: grid;
+    /* will be set by JS: 90px repeat(N, 1fr) */
+    min-width: 100%;
+  }
+  .mg-corner {
+    padding: 8px; background: var(--ink); color: var(--bg);
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+    border-right: 1px solid rgba(255,255,255,.1);
+  }
+  .mg-day-head {
+    padding: 6px 4px; background: var(--ink); color: var(--bg);
+    font-size: 10px; font-weight: 600; text-align: center;
+    border-right: 1px solid rgba(255,255,255,.08);
+    line-height: 1.2;
+  }
+  .mg-day-head.weekend { background: #2d1b14; }
+  .mg-day-head.today { background: var(--accent); }
+  .mg-day-head .dow { font-family: 'Fraunces', serif; font-weight: 700; font-size: 11px; }
+  .mg-day-head .num { display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; opacity: .8; margin-top: 1px; }
+  .mg-shift-label {
+    padding: 8px 10px; background: var(--bg); font-size: 11px; font-weight: 600;
+    border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .mg-shift-label .name { font-family: 'Fraunces', serif; font-size: 13px; font-weight: 700; }
+  .mg-shift-label .time { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--ink-muted); margin-top: 2px; }
+  .reg-cell {
+    border: none;
+    border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: var(--bg-paper); padding: 0; height: 44px;
+    cursor: pointer; font-family: inherit;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .1s;
+    position: relative;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+  }
+  .reg-cell:hover:not(.locked) { background: var(--bg); transform: scale(1.05); z-index: 1; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .reg-cell.empty { color: var(--line); }
+  .reg-cell.empty:hover { color: var(--ink-muted); }
+  .reg-cell.own {
+    background: var(--ink); color: var(--bg);
+  }
+  .reg-cell.own::after { content: '✓'; font-size: 12px; }
+  .reg-cell.other {
+    background: var(--bg-paper);
+    color: var(--ink-muted);
+    font-size: 10px;
+  }
+  .reg-cell.full {
+    background: var(--err-soft); color: var(--err); cursor: not-allowed;
+  }
+  .reg-cell.full::after { content: '⊗'; font-size: 14px; }
+  .reg-cell.conflict {
+    background: var(--warn-soft); color: var(--warn);
+    box-shadow: inset 0 0 0 2px var(--warn);
+  }
+  .reg-cell.weekend { background: #faf3e9; }
+  .reg-cell.weekend.own { background: var(--ink); }
+  .reg-cell.weekend.full { background: var(--err-soft); }
+  .reg-cell.weekend.conflict { background: var(--warn-soft); }
+
+  .reg-summary {
+    margin-top: 14px; padding: 12px 16px; background: var(--bg-paper);
+    border: 1px solid var(--line); font-size: 13px; color: var(--ink-soft);
+    display: flex; gap: 20px; flex-wrap: wrap;
+  }
+  .reg-summary b { color: var(--ink); font-family: 'Fraunces', serif; }
+  .reg-summary .warn-pill {
+    background: var(--err); color: white; padding: 2px 8px; font-size: 11px; font-weight: 700;
+  }
+
+  /* SETTINGS */
+  .settings-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  pre.gas-code {
+    background: var(--ink); color: #d4e3d4; padding: 14px; font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; line-height: 1.6; overflow-x: auto; white-space: pre;
+  }
+
+  /* MODAL */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(20,15,10,.6); display: none;
+    align-items: center; justify-content: center; z-index: 100;
+    animation: fadeIn .15s;
+  }
+  .modal-bg.show { display: flex; }
+  .modal {
+    background: var(--bg-paper); padding: 24px 28px; max-width: 480px; width: 90%;
+    border: 1px solid var(--ink); box-shadow: 0 30px 80px -10px rgba(0,0,0,.4);
+  }
+  .modal h3 { font-family: 'Fraunces', serif; font-size: 20px; margin-bottom: 10px; }
+  .modal p { color: var(--ink-soft); margin-bottom: 18px; }
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+  /* TOAST */
+  .toast-stack { position: fixed; top: 18px; right: 18px; z-index: 200; display: flex; flex-direction: column; gap: 8px; }
+  .toast {
+    padding: 10px 14px; background: var(--ink); color: var(--bg); font-size: 13px;
+    border-left: 3px solid var(--accent); max-width: 320px; box-shadow: var(--shadow);
+    animation: slideIn .25s;
+  }
+  .toast.ok { border-left-color: var(--ok); }
+  .toast.err { border-left-color: var(--err); }
+  @keyframes slideIn { from { transform: translateX(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  .helper { font-size: 11px; color: var(--ink-muted); margin-top: 4px; }
+  .small-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .small-table th, .small-table td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line); }
+  .small-table th { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-muted); }
+
+  details > summary { cursor: pointer; padding: 8px 0; font-weight: 600; font-size: 13px; }
+  details > summary:hover { color: var(--accent); }
+
+  @media (max-width: 900px) {
+    .grid-2, .reg-flow { grid-template-columns: 1fr; }
+    .checkin-bar { grid-template-columns: 1fr 1fr; }
+    .calendar { grid-template-columns: 60px repeat(7, 1fr); font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span>Willshoes- Ca làm việc</span>
+      <sup id="storageBadge">storage: …</sup>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="dashboard">Dashboard</button>
+      <button class="tab" data-tab="register">Đăng ký ca</button>
+      <button class="tab" data-tab="employees">Nhân viên</button>
+      <button class="tab" data-tab="report">Báo cáo</button>
+      <button class="tab" data-tab="settings">Cài đặt</button>
+    </nav>
+  </header>
+
+  <!-- ===== DASHBOARD ===== -->
+  <section class="panel active" id="panel-dashboard">
+    <div class="dash-toolbar">
+      <div class="month-nav">
+        <button class="btn ghost sm" id="prevMonth">‹ Tuần trước</button>
+        <span class="month-label" id="monthLabel">—</span>
+        <button class="btn ghost sm" id="nextMonth">Tuần sau ›</button>
+        <button class="btn ghost sm" id="todayBtn">Tuần này</button>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-dot" style="background:white;border:1px dashed var(--ink-soft)"></span>Kế hoạch</span>
+        <span class="legend-item"><span class="legend-dot" style="background:white;border:2px solid var(--ok)"></span>Đang làm</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--ok)"></span>Đã xong</span>
+        <span class="legend-item">⚠ Slot trống</span>
+      </div>
+    </div>
+
+    <div class="calendar-wrap">
+      <div class="calendar" id="calendarGrid"></div>
+    </div>
+
+    <div class="checkin-bar">
+      <label class="field" style="margin:0">
+        <span>Chọn ngày</span>
+        <input type="date" id="ciDate">
+      </label>
+      <label class="field" style="margin:0">
+        <span>Chọn ca</span>
+        <select id="ciShift">
+          <option value="1">Ca 1 (8:00–12:00)</option>
+          <option value="2">Ca 2 (8:00–16:00)</option>
+          <option value="3">Ca 3 (12:00–21:30)</option>
+          <option value="4">Ca 4 (16:00–21:30)</option>
+        </select>
+      </label>
+      <label class="field" style="margin:0">
+        <span>Chọn nhân viên</span>
+        <select id="ciEmp"><option value="">— Chọn —</option></select>
+      </label>
+      <button class="btn" id="btnStart">▶ Bắt đầu ca</button>
+      <button class="btn danger" id="btnEnd">■ Kết thúc ca</button>
+    </div>
+
+    <div class="warning-list" id="warningList"></div>
+  </section>
+
+  <!-- ===== REGISTER ===== -->
+  <section class="panel" id="panel-register">
+    <div class="section-title">Đăng ký ca làm trong tháng</div>
+
+    <div class="reg-toolbar">
+      <label class="field" style="margin:0;min-width:240px;flex:1">
+        <span>Nhân viên đang đăng ký</span>
+        <select id="regEmp"><option value="">— Chọn nhân viên —</option></select>
+      </label>
+      <label class="field" style="margin:0;min-width:160px">
+        <span>Tháng áp dụng</span>
+        <input type="month" id="regMonth">
+      </label>
+      <div class="reg-toolbar-actions">
+        <button class="btn ghost sm" id="btnFillWeekday" title="Áp ca này cho tất cả các ngày trong tuần (T2-T7) của tháng">⚡ Áp T2–T7</button>
+        <button class="btn ghost sm" id="btnFillAll" title="Áp ca này cho cả 7 ngày tuần">⚡ Áp cả tuần</button>
+        <button class="btn danger sm" id="btnClearEmp">⌫ Xóa hết ca của NV này</button>
+      </div>
+    </div>
+
+    <div class="reg-legend">
+      <span class="legend-item"><span class="reg-cell-demo own"></span>Của NV đang chọn (click để bỏ)</span>
+      <span class="legend-item"><span class="reg-cell-demo other"></span>NV khác đã đăng ký</span>
+      <span class="legend-item"><span class="reg-cell-demo full"></span>Đầy 2 người (khoá)</span>
+      <span class="legend-item"><span class="reg-cell-demo conflict"></span>Trùng giờ với ca khác cùng ngày</span>
+      <span class="legend-item">Click vào ô trống để đăng ký</span>
+    </div>
+
+    <div class="month-grid-wrap">
+      <div class="month-grid" id="monthGrid">
+        <div style="padding:40px;text-align:center;color:var(--ink-muted);grid-column:1/-1">
+          Chọn nhân viên và tháng để bắt đầu đăng ký
+        </div>
+      </div>
+    </div>
+
+    <div class="reg-summary" id="regSummary"></div>
+  </section>
+
+  <!-- ===== EMPLOYEES ===== -->
+  <section class="panel" id="panel-employees">
+    <div class="grid-2">
+      <div class="card">
+        <div class="section-title" style="margin-top:0">Thêm nhân viên</div>
+        <label class="field">
+          <span>Họ tên đầy đủ</span>
+          <input type="text" id="empName" placeholder="VD: Nguyễn Thị An">
+        </label>
+        <label class="field">
+          <span>Chữ viết tắt (1–2 ký tự)</span>
+          <input type="text" id="empInitial" placeholder="VD: An / A" maxlength="2">
+          <div class="helper">Để trống sẽ tự lấy chữ cái đầu của tên.</div>
+        </label>
+        <button class="btn accent" id="btnAddEmp">+ Thêm nhân viên</button>
+      </div>
+      <div class="card">
+        <div class="section-title" style="margin-top:0">Danh sách nhân viên</div>
+        <div class="emp-list" id="empList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REPORT ===== -->
+  <section class="panel" id="panel-report">
+    <div class="section-title">Báo cáo chấm công thực tế</div>
+    <div class="reg-toolbar" style="margin-bottom: 14px;">
+      <label class="field" style="margin:0;min-width:160px">
+        <span>Tháng báo cáo</span>
+        <input type="month" id="reportMonth">
+      </label>
+    </div>
+    <div class="card" style="padding:0; overflow:hidden;">
+      <table class="small-table" style="width:100%; font-size:13px;" id="reportTable">
+        <thead style="background:var(--ink); color:var(--bg)">
+          <tr>
+            <th style="color:var(--bg); padding:10px 12px; font-size:11px;">Nhân viên</th>
+            <th style="color:var(--bg); padding:10px 12px; font-size:11px; text-align:center;">Số ca làm</th>
+            <th style="color:var(--bg); padding:10px 12px; font-size:11px; text-align:center;">Tổng giờ thực tế (làm tròn)</th>
+            <th style="color:var(--bg); padding:10px 12px; font-size:11px;">Lưu ý (Ca thiếu checkout)</th>
+          </tr>
+        </thead>
+        <tbody>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== SETTINGS ===== -->
+  <section class="panel" id="panel-settings">
+    <div class="grid-2">
+      <div class="card">
+        <div class="section-title" style="margin-top:0">Sao lưu & Khôi phục</div>
+        <p style="color:var(--ink-soft);font-size:13px;margin-bottom:14px">
+          Dữ liệu tự lưu vào storage trình duyệt. Dùng các nút dưới để xuất sang Google Sheets hoặc backup file.
+        </p>
+        <div class="settings-row">
+          <button class="btn" id="btnExportCsvReg">↓ CSV đăng ký</button>
+          <button class="btn" id="btnExportCsvActual">↓ CSV thực tế</button>
+          <button class="btn ghost" id="btnExportJson">↓ Backup JSON</button>
+          <label class="btn ghost" style="cursor:pointer">
+            ↑ Import JSON
+            <input type="file" id="importJson" accept=".json" style="display:none">
+          </label>
+          <button class="btn danger" id="btnResetAll">⚠ Xóa toàn bộ data</button>
+        </div>
+        <div class="helper">CSV mở bằng Google Sheets: File → Import → Upload.</div>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="margin-top:0">Tùy chọn: Đồng bộ Google Sheets</div>
+        <p style="color:var(--ink-soft);font-size:13px;margin-bottom:10px">
+          Để tự động sync, deploy đoạn Google Apps Script bên dưới làm Web App rồi dán URL vào đây.
+        </p>
+        <label class="field">
+          <span>Apps Script Web App URL</span>
+          <input type="text" id="gasUrl" placeholder="https://script.google.com/macros/s/.../exec">
+        </label>
+        <div class="settings-row">
+          <button class="btn" id="btnSyncUp">↑ Đẩy lên Sheets</button>
+          <button class="btn ghost" id="btnSyncDown">↓ Tải về từ Sheets</button>
+        </div>
+        <details>
+          <summary>Xem code Apps Script (copy paste vào script.google.com)</summary>
+          <pre class="gas-code" id="gasCode"></pre>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h3 id="modalTitle">Xác nhận</h3>
+    <p id="modalBody">Bạn có chắc chắn?</p>
+    <div class="modal-actions">
+      <button class="btn ghost" id="modalNo">Không</button>
+      <button class="btn accent" id="modalYes">Có</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   STATE & STORAGE
+   ========================================================= */
+const SHIFTS = {
+  1: { name: 'Ca 1', start: '08:00', end: '12:00', startMin: 480, endMin: 720 },
+  2: { name: 'Ca 2', start: '08:00', end: '16:00', startMin: 480, endMin: 960 },
+  3: { name: 'Ca 3', start: '12:00', end: '21:30', startMin: 720, endMin: 1290 },
+  4: { name: 'Ca 4', start: '16:00', end: '21:30', startMin: 960, endMin: 1290 },
+};
+const SHIFT_IDS = [1,2,3,4];
+const EMP_COLORS = ['var(--emp1)','var(--emp2)','var(--emp3)','var(--emp4)','var(--emp5)','var(--emp6)','var(--emp7)','var(--emp8)'];
+const DAY_LABELS = ['T2','T3','T4','T5','T6','T7','CN']; // Mon..Sun
+const COVERAGE_SLOTS = [
+  { name: '08:00–12:00', shifts: [1,2] },
+  { name: '12:00–16:00', shifts: [2,3] },
+  { name: '16:00–21:30', shifts: [3,4] },
+];
+
+let state = {
+  employees: [],          // [{id, name, initial, colorIdx}]
+  registrations: {},      // { 'YYYY-MM-DD': { '1': [empId,...], ... } }
+  actuals: {},            // { 'YYYY-MM-DD': { '1': { empId: {start, end} } } }
+  gasUrl: '',
+};
+let currentMonth = new Date(); currentMonth.setDate(1);
+let currentWeek = new Date(); // pointer to any date inside currently-displayed week
+
+/* --- Storage wrapper (window.storage or localStorage fallback) --- */
+const HAS_WINDOW_STORAGE = typeof window.storage === 'object' && window.storage && typeof window.storage.get === 'function';
+const STORAGE_KEY = 'shift_manager_v1';
+
+async function loadState() {
+  try {
+    if (HAS_WINDOW_STORAGE) {
+      try {
+        const r = await window.storage.get(STORAGE_KEY);
+        if (r && r.value) Object.assign(state, JSON.parse(r.value));
+      } catch(e) { /* key missing */ }
+      document.getElementById('storageBadge').textContent = 'storage: cloud';
+    } else {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) Object.assign(state, JSON.parse(raw));
+      document.getElementById('storageBadge').textContent = 'storage: local';
+    }
+  } catch(e) { console.error('Load failed', e); }
+}
+async function saveState() {
+  const payload = JSON.stringify(state);
+  try {
+    if (HAS_WINDOW_STORAGE) {
+      await window.storage.set(STORAGE_KEY, payload);
+    } else {
+      localStorage.setItem(STORAGE_KEY, payload);
+    }
+  } catch(e) { console.error('Save failed', e); toast('Lỗi lưu data', 'err'); }
+}
+
+/* =========================================================
+   UTILS
+   ========================================================= */
+function uid() { return 'e' + Math.random().toString(36).slice(2,9); }
+function pad(n) { return String(n).padStart(2,'0'); }
+function fmtDate(d) { return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+function parseDate(s) { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d); }
+function getDayIdx(d) { return (d.getDay() + 6) % 7; } // 0=Mon..6=Sun
+function isToday(d) { const t = new Date(); return d.getFullYear()===t.getFullYear() && d.getMonth()===t.getMonth() && d.getDate()===t.getDate(); }
+function nowHM() { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+function nowISO() { return new Date().toISOString(); }
+function empById(id) { return state.employees.find(e => e.id === id); }
+function empColor(emp) { return EMP_COLORS[emp.colorIdx % EMP_COLORS.length]; }
+
+function toast(msg, kind='ok') {
+  const el = document.createElement('div');
+  el.className = 'toast ' + kind;
+  el.textContent = msg;
+  document.getElementById('toastStack').appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+
+function confirmAction(title, body) {
+  return new Promise(resolve => {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalBody').textContent = body;
+    // Reset state in case modal was customized previously
+    document.getElementById('modalYes').style.display = '';
+    document.getElementById('modalYes').textContent = 'Có';
+    document.getElementById('modalNo').textContent = 'Không';
+    document.getElementById('modalYes').onclick = null;
+    document.getElementById('modalNo').onclick = null;
+    const m = document.getElementById('modal');
+    m.classList.add('show');
+    const yes = () => { cleanup(); resolve(true); };
+    const no = () => { cleanup(); resolve(false); };
+    const cleanup = () => {
+      m.classList.remove('show');
+      document.getElementById('modalYes').removeEventListener('click', yes);
+      document.getElementById('modalNo').removeEventListener('click', no);
+    };
+    document.getElementById('modalYes').addEventListener('click', yes);
+    document.getElementById('modalNo').addEventListener('click', no);
+  });
+}
+
+/* =========================================================
+   VALIDATION HELPERS
+   ========================================================= */
+// Trùng giờ: 2 ca chồng giờ nhau
+const OVERLAP = {
+  1: [2],
+  2: [1, 3],
+  3: [2, 4],
+  4: [3],
+};
+
+// Kiểm tra 1 NV có thể đăng ký ca {shift} vào {date} không?
+// Trả về { ok: bool, reason: string }
+function canRegister(empId, date, shift) {
+  const reg = state.registrations[date] || {};
+  const existing = reg[shift] || [];
+  if (existing.includes(empId)) return { ok: false, reason: 'already' };
+  if (existing.length >= 2) return { ok: false, reason: 'full' };
+  // Check overlap với chính NV ở ca khác cùng ngày
+  const overlapShifts = OVERLAP[shift] || [];
+  for (const s of overlapShifts) {
+    if ((reg[s] || []).includes(empId)) {
+      return { ok: false, reason: 'self-overlap-' + s };
+    }
+  }
+  return { ok: true };
+}
+
+function findCoverageGaps(monthStr) {
+  const [year, month] = monthStr.split('-').map(Number);
+  const lastDay = new Date(year, month, 0).getDate();
+  const gaps = [];
+  for (let day = 1; day <= lastDay; day++) {
+    const d = new Date(year, month - 1, day);
+    const dateStr = fmtDate(d);
+    const reg = state.registrations[dateStr] || {};
+    COVERAGE_SLOTS.forEach(slot => {
+      const total = slot.shifts.reduce((s,sh) => s + ((reg[sh]||[]).length), 0);
+      if (total === 0) gaps.push({ date: dateStr, slot: slot.name });
+    });
+  }
+  return gaps;
+}
+
+/* =========================================================
+   RENDERING
+   ========================================================= */
+function renderTabs() {
+  document.querySelectorAll('.tab').forEach(t => {
+    t.onclick = () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + t.dataset.tab).classList.add('active');
+      localStorage.setItem('ui_activeTab', t.dataset.tab);
+      if (t.dataset.tab === 'dashboard') renderDashboard();
+      if (t.dataset.tab === 'register') renderRegisterTab();
+      if (t.dataset.tab === 'employees') renderEmployees();
+      if (t.dataset.tab === 'report') renderReportTab();
+    };
+  });
+}
+
+function timeToMin(t) {
+  if (!t) return 0;
+  const [h,m] = t.split(':').map(Number);
+  return h * 60 + m;
+}
+
+function renderReportTab() {
+  const rm = document.getElementById('reportMonth');
+  if (!rm.value) {
+    const saved = localStorage.getItem('ui_reportMonth');
+    rm.value = saved || monthStr(new Date());
+  }
+
+  const monthPrefix = rm.value;
+  const tbody = document.querySelector('#reportTable tbody');
+  tbody.innerHTML = '';
+  
+  if (state.employees.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px; color:var(--ink-muted);">Chưa có dữ liệu</td></tr>';
+    return;
+  }
+  
+  state.employees.forEach(emp => {
+    let totalShifts = 0;
+    let totalMins = 0;
+    let warnings = [];
+    
+    Object.entries(state.actuals).forEach(([dateStr, shifts]) => {
+      if (!dateStr.startsWith(monthPrefix)) return;
+      Object.entries(shifts).forEach(([sid, emps]) => {
+        const act = emps[emp.id];
+        if (act && act.start) {
+          totalShifts++;
+          let endT = act.end;
+          if (!endT) {
+            endT = SHIFTS[sid].end;
+            warnings.push(`${dateStr} (Ca ${sid})`);
+          }
+          let st = timeToMin(act.start);
+          let en = timeToMin(endT);
+          if (en < st) en += 24 * 60;
+          totalMins += (en - st);
+        }
+      });
+    });
+    
+    if (totalShifts > 0) {
+      const roundedHours = Math.round(totalMins / 60);
+      
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td style="padding:10px 12px; font-weight:600;"><span class="emp-avatar" style="width:24px;height:24px;font-size:11px;display:inline-flex;margin-right:8px;background:${empColor(emp)}">${emp.initial}</span>${emp.name}</td>
+        <td style="padding:10px 12px; text-align:center;">${totalShifts}</td>
+        <td style="padding:10px 12px; text-align:center; font-family:'JetBrains Mono', monospace; font-weight:700;">${roundedHours}h</td>
+        <td style="padding:10px 12px; color:var(--warn); font-size:11px;">
+          ${warnings.length > 0 ? '⚠ Tự động lấy giờ kết thúc cho: ' + warnings.join(', ') : ''}
+        </td>
+      `;
+      tbody.appendChild(tr);
+    }
+  });
+  
+  if (tbody.innerHTML === '') {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px; color:var(--ink-muted);">Không có dữ liệu chấm công trong tháng này</td></tr>';
+  }
+}
+
+function monthStr(d) { return `${d.getFullYear()}-${pad(d.getMonth()+1)}`; }
+function monthLabel(d) {
+  return `Tháng ${d.getMonth()+1} / ${d.getFullYear()}`;
+}
+
+function renderDashboard() {
+  const weekStart = getWeekStart(currentWeek);
+  const weekEnd = new Date(weekStart); weekEnd.setDate(weekEnd.getDate() + 6);
+  const sameMonth = weekStart.getMonth() === weekEnd.getMonth();
+  const label = sameMonth
+    ? `Tháng ${weekStart.getMonth()+1}/${weekStart.getFullYear()} · ${pad(weekStart.getDate())}–${pad(weekEnd.getDate())}`
+    : `${pad(weekStart.getDate())}/${pad(weekStart.getMonth()+1)} – ${pad(weekEnd.getDate())}/${pad(weekEnd.getMonth()+1)}/${weekEnd.getFullYear()}`;
+  document.getElementById('monthLabel').textContent = label;
+  const grid = document.getElementById('calendarGrid');
+  grid.innerHTML = '';
+
+  // Header row
+  const corner = document.createElement('div'); corner.className = 'cal-head'; corner.textContent = '';
+  grid.appendChild(corner);
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(weekStart); d.setDate(d.getDate() + i);
+    const h = document.createElement('div');
+    h.className = 'cal-head day-label' + (isToday(d) ? ' today' : '');
+    h.innerHTML = `${DAY_LABELS[i]}<span class="num">${pad(d.getDate())}/${pad(d.getMonth()+1)}</span>`;
+    grid.appendChild(h);
+  }
+  // Shift rows
+  SHIFT_IDS.forEach(sid => {
+    const sLabel = document.createElement('div');
+    sLabel.className = 'cal-shift-label';
+    sLabel.innerHTML = `<span class="shift-name">Ca ${sid}</span><span class="shift-time">${SHIFTS[sid].start}–${SHIFTS[sid].end}</span>`;
+    grid.appendChild(sLabel);
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(weekStart); d.setDate(d.getDate() + i);
+      const dateStr = fmtDate(d);
+      const cell = document.createElement('div');
+      cell.className = 'cal-cell' + (isToday(d) ? ' today' : '');
+      cell.dataset.date = dateStr; cell.dataset.shift = sid;
+      const planned = (state.registrations[dateStr] || {})[sid] || [];
+      // Coverage check: nếu slot chứa ca này trống hoàn toàn → warn
+      // Actually we'll warn per cell if planned.length === 0 (the simpler signal Hưng can read at a glance)
+      // (the coverage warning at the bottom handles the slot-level case)
+      planned.forEach(empId => {
+        const emp = empById(empId); if (!emp) return;
+        const act = ((state.actuals[dateStr] || {})[sid] || {})[empId];
+        let cls = 'chip planned';
+        if (act && act.start && !act.end) cls = 'chip working';
+        else if (act && act.start && act.end) cls = 'chip done';
+        const chip = document.createElement('span');
+        chip.className = cls;
+        chip.style.borderColor = empColor(emp); chip.style.color = empColor(emp);
+        if (cls === 'chip done') { chip.style.background = empColor(emp); chip.style.color = 'white'; }
+        chip.innerHTML = `<span class="init">${emp.initial}</span>`;
+        chip.title = `${emp.name} | Ca ${sid} | ${dateStr}` + (act ? `\nBắt đầu: ${act.start||'—'}\nKết thúc: ${act.end||'—'}` : '');
+        chip.onclick = () => quickFillCheckin(dateStr, sid, empId);
+        cell.appendChild(chip);
+      });
+      grid.appendChild(cell);
+    }
+  });
+
+  // Coverage warnings cho TUẦN này
+  const warnList = document.getElementById('warningList');
+  warnList.innerHTML = '';
+  const gaps = findCoverageGapsForWeek(weekStart);
+  if (gaps.length) {
+    const title = document.createElement('div');
+    title.className = 'section-title';
+    title.textContent = `Cảnh báo bao phủ (${gaps.length})`;
+    warnList.appendChild(title);
+    gaps.slice(0, 8).forEach(g => {
+      const w = document.createElement('div'); w.className = 'warn-card err';
+      w.innerHTML = `<span class="key">${g.date}</span> · khung <b>${g.slot}</b> chưa có nhân viên nào`;
+      warnList.appendChild(w);
+    });
+    if (gaps.length > 8) {
+      const more = document.createElement('div'); more.className = 'warn-card';
+      more.textContent = `… và ${gaps.length - 8} cảnh báo khác`;
+      warnList.appendChild(more);
+    }
+  }
+
+  // Populate check-in date/emp
+  const ciDate = document.getElementById('ciDate');
+  if (!ciDate.value) ciDate.value = fmtDate(new Date());
+  refreshCheckinEmpList();
+}
+
+function getWeekStart(d) {
+  const c = new Date(d); const idx = getDayIdx(c);
+  c.setDate(c.getDate() - idx); c.setHours(0,0,0,0);
+  return c;
+}
+function findCoverageGapsForWeek(weekStart) {
+  const gaps = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(weekStart); d.setDate(d.getDate() + i);
+    const dateStr = fmtDate(d);
+    const reg = state.registrations[dateStr] || {};
+    COVERAGE_SLOTS.forEach(slot => {
+      const total = slot.shifts.reduce((s,sh) => s + ((reg[sh]||[]).length), 0);
+      if (total === 0) gaps.push({ date: dateStr, slot: slot.name });
+    });
+  }
+  return gaps;
+}
+
+function quickFillCheckin(date, shift, empId) {
+  document.getElementById('ciDate').value = date;
+  document.getElementById('ciShift').value = shift;
+  refreshCheckinEmpList();
+  document.getElementById('ciEmp').value = empId;
+}
+
+function refreshCheckinEmpList() {
+  const date = document.getElementById('ciDate').value;
+  const shift = document.getElementById('ciShift').value;
+  const sel = document.getElementById('ciEmp');
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">— Chọn —</option>';
+  const planned = (state.registrations[date] || {})[shift] || [];
+  if (planned.length === 0) {
+    sel.innerHTML += '<option disabled>(Ca này chưa ai đăng ký)</option>';
+  }
+  planned.forEach(id => {
+    const e = empById(id); if (!e) return;
+    const opt = document.createElement('option');
+    opt.value = id; opt.textContent = e.name;
+    sel.appendChild(opt);
+  });
+  if (planned.includes(cur)) sel.value = cur;
+}
+
+/* ========== Register tab — VISUAL GRID ========== */
+function renderRegisterTab() {
+  // Populate employee dropdown
+  const sel = document.getElementById('regEmp');
+  const savedEmp = localStorage.getItem('ui_regEmp');
+  const cur = sel.value || savedEmp || '';
+  sel.innerHTML = '<option value="">— Chọn nhân viên —</option>';
+  state.employees.forEach(e => {
+    const o = document.createElement('option'); o.value = e.id; o.textContent = e.name;
+    sel.appendChild(o);
+  });
+  if (cur) sel.value = cur;
+
+  const regMonth = document.getElementById('regMonth');
+  const savedMonth = localStorage.getItem('ui_regMonth');
+  if (!regMonth.value) regMonth.value = savedMonth || monthStr(new Date());
+
+  renderRegisterGrid();
+}
+
+function renderRegisterGrid() {
+  const empId = document.getElementById('regEmp').value;
+  const monthInput = document.getElementById('regMonth').value || monthStr(new Date());
+  const grid = document.getElementById('monthGrid');
+  const summary = document.getElementById('regSummary');
+
+  if (!empId) {
+    grid.innerHTML = '<div style="padding:40px;text-align:center;color:var(--ink-muted);grid-column:1/-1">← Chọn nhân viên ở trên để bắt đầu đăng ký</div>';
+    grid.style.gridTemplateColumns = '1fr';
+    summary.innerHTML = '';
+    return;
+  }
+
+  const [year, month] = monthInput.split('-').map(Number);
+  const lastDay = new Date(year, month, 0).getDate();
+  grid.innerHTML = '';
+  grid.style.gridTemplateColumns = `90px repeat(${lastDay}, minmax(34px, 1fr))`;
+
+  // Corner
+  const corner = document.createElement('div');
+  corner.className = 'mg-corner';
+  corner.textContent = `Tháng ${month}`;
+  grid.appendChild(corner);
+
+  // Day headers
+  for (let day = 1; day <= lastDay; day++) {
+    const d = new Date(year, month - 1, day);
+    const dow = getDayIdx(d); // 0=Mon..6=Sun
+    const h = document.createElement('div');
+    let cls = 'mg-day-head';
+    if (dow === 6) cls += ' weekend';
+    if (isToday(d)) cls += ' today';
+    h.className = cls;
+    h.innerHTML = `<span class="dow">${DAY_LABELS[dow]}</span><span class="num">${day}</span>`;
+    grid.appendChild(h);
+  }
+
+  // 4 shift rows
+  SHIFT_IDS.forEach(sid => {
+    const lbl = document.createElement('div');
+    lbl.className = 'mg-shift-label';
+    lbl.innerHTML = `<span class="name">Ca ${sid}</span><span class="time">${SHIFTS[sid].start}–${SHIFTS[sid].end}</span>`;
+    grid.appendChild(lbl);
+
+    for (let day = 1; day <= lastDay; day++) {
+      const d = new Date(year, month - 1, day);
+      const dateStr = fmtDate(d);
+      const dow = getDayIdx(d);
+      const reg = state.registrations[dateStr] || {};
+      const existing = reg[sid] || [];
+      const isOwn = existing.includes(empId);
+      const others = existing.filter(id => id !== empId);
+      const overlapShifts = OVERLAP[sid] || [];
+      const hasOverlap = !isOwn && overlapShifts.some(s => (reg[s] || []).includes(empId));
+
+      const btn = document.createElement('button');
+      btn.className = 'reg-cell';
+      btn.dataset.date = dateStr;
+      btn.dataset.shift = sid;
+      if (dow === 6) btn.classList.add('weekend');
+
+      if (isOwn) {
+        btn.classList.add('own');
+        btn.title = `Đã đăng ký · click để bỏ`;
+      } else if (others.length >= 2) {
+        btn.classList.add('full', 'locked');
+        btn.disabled = true;
+        btn.textContent = others.map(id => empById(id)?.initial || '?').join('');
+        btn.title = `Đầy 2 người: ${others.map(id => empById(id)?.name).join(', ')}`;
+      } else if (hasOverlap) {
+        btn.classList.add('conflict', 'locked');
+        btn.disabled = true;
+        const conflictShift = overlapShifts.find(s => (reg[s] || []).includes(empId));
+        btn.textContent = '⚠';
+        btn.title = `Trùng giờ: NV đã có Ca ${conflictShift} cùng ngày`;
+        if (others.length) btn.textContent = others.map(id => empById(id)?.initial || '?').join('') + '⚠';
+      } else if (others.length > 0) {
+        btn.classList.add('other');
+        btn.textContent = others.map(id => empById(id)?.initial || '?').join('');
+        btn.title = `${others.map(id => empById(id)?.name).join(', ')} · còn trống 1 chỗ, click để thêm`;
+      } else {
+        btn.classList.add('empty');
+        btn.textContent = '+';
+        btn.title = `Click để đăng ký Ca ${sid} ngày ${dateStr}`;
+      }
+
+      btn.onclick = () => toggleRegCell(empId, dateStr, sid);
+      grid.appendChild(btn);
+    }
+  });
+
+  renderRegSummary(empId, monthInput);
+}
+
+function renderRegSummary(empId, monthInput) {
+  const summary = document.getElementById('regSummary');
+  const emp = empById(empId);
+  if (!emp) { summary.innerHTML = ''; return; }
+  const [year, month] = monthInput.split('-').map(Number);
+  const lastDay = new Date(year, month, 0).getDate();
+
+  let totalShifts = 0;
+  let totalHours = 0;
+  const byShift = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  for (let day = 1; day <= lastDay; day++) {
+    const d = new Date(year, month - 1, day);
+    const dateStr = fmtDate(d);
+    const reg = state.registrations[dateStr] || {};
+    SHIFT_IDS.forEach(sid => {
+      if ((reg[sid] || []).includes(empId)) {
+        totalShifts++;
+        byShift[sid]++;
+        totalHours += (SHIFTS[sid].endMin - SHIFTS[sid].startMin) / 60;
+      }
+    });
+  }
+
+  // Coverage gaps cho tháng này
+  const gaps = findCoverageGapsForMonth(monthInput);
+
+  summary.innerHTML = `
+    <div><b>${emp.name}</b> · ${totalShifts} ca / tháng · ~${totalHours.toFixed(1)}h</div>
+    <div>Ca 1: <b>${byShift[1]}</b> · Ca 2: <b>${byShift[2]}</b> · Ca 3: <b>${byShift[3]}</b> · Ca 4: <b>${byShift[4]}</b></div>
+    ${gaps.length ? `<div><span class="warn-pill">⚠ ${gaps.length} slot trống trong tháng</span></div>` : '<div style="color:var(--ok)">✓ Tháng đã được bao phủ đầy đủ</div>'}
+  `;
+}
+
+function findCoverageGapsForMonth(monthInput) {
+  const [year, month] = monthInput.split('-').map(Number);
+  const lastDay = new Date(year, month, 0).getDate();
+  const gaps = [];
+  for (let day = 1; day <= lastDay; day++) {
+    const d = new Date(year, month - 1, day);
+    const dateStr = fmtDate(d);
+    const reg = state.registrations[dateStr] || {};
+    COVERAGE_SLOTS.forEach(slot => {
+      const total = slot.shifts.reduce((s,sh) => s + ((reg[sh]||[]).length), 0);
+      if (total === 0) gaps.push({ date: dateStr, slot: slot.name });
+    });
+  }
+  return gaps;
+}
+
+async function toggleRegCell(empId, date, shift) {
+  if (!state.registrations[date]) state.registrations[date] = {};
+  if (!state.registrations[date][shift]) state.registrations[date][shift] = [];
+  const arr = state.registrations[date][shift];
+  const idx = arr.indexOf(empId);
+  if (idx >= 0) {
+    // Đang có → bỏ
+    arr.splice(idx, 1);
+    if (arr.length === 0) delete state.registrations[date][shift];
+    if (Object.keys(state.registrations[date]).length === 0) delete state.registrations[date];
+    await saveState();
+    renderRegisterGrid();
+    return;
+  }
+  // Chưa có → kiểm tra rồi thêm
+  const check = canRegister(empId, date, shift);
+  if (!check.ok) {
+    if (check.reason === 'full') toast(`Ca ${shift} ngày ${date} đã đủ 2 người`, 'err');
+    else if (check.reason.startsWith('self-overlap-')) {
+      const other = check.reason.split('-')[2];
+      toast(`Trùng giờ: NV đã có Ca ${other} cùng ngày`, 'err');
+    } else toast('Không thể đăng ký', 'err');
+    return;
+  }
+  arr.push(empId);
+  await saveState();
+  renderRegisterGrid();
+}
+
+// Áp ca vào nhiều ngày trong tuần (T2-T7 hoặc cả tuần)
+async function bulkFillByWeekday(includeWeekend) {
+  const empId = document.getElementById('regEmp').value;
+  const monthInput = document.getElementById('regMonth').value;
+  if (!empId || !monthInput) { toast('Chọn NV và tháng trước', 'err'); return; }
+
+  // Hỏi ca nào
+  const shift = await pickShift();
+  if (!shift) return;
+
+  const ok = await confirmAction(
+    'Áp ca hàng loạt?',
+    `Sẽ đăng ký Ca ${shift} cho ${empById(empId).name} vào ${includeWeekend ? 'cả 7 ngày trong tuần' : 'T2-T7 (trừ CN)'} của tháng ${monthInput}. Tiếp tục?`
+  );
+  if (!ok) return;
+
+  const [year, month] = monthInput.split('-').map(Number);
+  const lastDay = new Date(year, month, 0).getDate();
+  let added = 0, skipped = 0;
+  for (let day = 1; day <= lastDay; day++) {
+    const d = new Date(year, month - 1, day);
+    const dow = getDayIdx(d);
+    if (!includeWeekend && dow === 6) continue; // skip Sunday
+    const dateStr = fmtDate(d);
+    const check = canRegister(empId, dateStr, shift);
+    if (!check.ok) { skipped++; continue; }
+    if (!state.registrations[dateStr]) state.registrations[dateStr] = {};
+    if (!state.registrations[dateStr][shift]) state.registrations[dateStr][shift] = [];
+    state.registrations[dateStr][shift].push(empId);
+    added++;
+  }
+  await saveState();
+  renderRegisterGrid();
+  toast(`✓ Đã thêm ${added} ca${skipped ? `, bỏ qua ${skipped} ngày bị trùng/đầy` : ''}`, 'ok');
+}
+
+// Modal chọn ca
+function pickShift() {
+  return new Promise(resolve => {
+    document.getElementById('modalTitle').textContent = 'Chọn ca để áp';
+    document.getElementById('modalBody').innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+        ${SHIFT_IDS.map(s => `<button class="btn ghost" data-shift="${s}" style="padding:14px;text-align:left">
+          <div style="font-family:'Fraunces',serif;font-size:16px;font-weight:700">Ca ${s}</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-muted)">${SHIFTS[s].start}–${SHIFTS[s].end}</div>
+        </button>`).join('')}
+      </div>
+    `;
+    const m = document.getElementById('modal');
+    m.classList.add('show');
+    const cleanup = () => {
+      m.classList.remove('show');
+      document.getElementById('modalYes').style.display = '';
+      document.getElementById('modalNo').textContent = 'Không';
+    };
+    document.getElementById('modalYes').style.display = 'none';
+    document.getElementById('modalNo').textContent = 'Hủy';
+    document.getElementById('modalNo').onclick = () => { cleanup(); resolve(null); };
+    m.querySelectorAll('[data-shift]').forEach(b => {
+      b.onclick = () => { const s = parseInt(b.dataset.shift); cleanup(); resolve(s); };
+    });
+  });
+}
+
+async function clearAllShiftsOfEmp() {
+  const empId = document.getElementById('regEmp').value;
+  const monthInput = document.getElementById('regMonth').value;
+  if (!empId || !monthInput) { toast('Chọn NV và tháng trước', 'err'); return; }
+  const emp = empById(empId);
+  const ok = await confirmAction(
+    'Xóa toàn bộ ca?',
+    `Xóa tất cả ca đăng ký của ${emp.name} trong tháng ${monthInput}? Không thể hoàn tác.`
+  );
+  if (!ok) return;
+  const [year, month] = monthInput.split('-').map(Number);
+  const lastDay = new Date(year, month, 0).getDate();
+  let removed = 0;
+  for (let day = 1; day <= lastDay; day++) {
+    const d = new Date(year, month - 1, day);
+    const dateStr = fmtDate(d);
+    const reg = state.registrations[dateStr];
+    if (!reg) continue;
+    SHIFT_IDS.forEach(sid => {
+      if (reg[sid]) {
+        const i = reg[sid].indexOf(empId);
+        if (i >= 0) { reg[sid].splice(i, 1); removed++; }
+        if (reg[sid].length === 0) delete reg[sid];
+      }
+    });
+    if (Object.keys(reg).length === 0) delete state.registrations[dateStr];
+  }
+  await saveState();
+  renderRegisterGrid();
+  toast(`✓ Đã xóa ${removed} ca`, 'ok');
+}
+
+/* ========== Employees tab ========== */
+function renderEmployees() {
+  const list = document.getElementById('empList');
+  list.innerHTML = '';
+  if (state.employees.length === 0) {
+    list.innerHTML = '<div style="color:var(--ink-muted);font-size:13px">Chưa có nhân viên. Thêm ở cột bên trái.</div>';
+    return;
+  }
+  state.employees.forEach(e => {
+    const row = document.createElement('div'); row.className = 'emp-row';
+    // Count shifts in current month for context
+    const ms = monthStr(currentMonth);
+    let cnt = 0;
+    Object.entries(state.registrations).forEach(([dt, sh]) => {
+      if (!dt.startsWith(ms)) return;
+      Object.values(sh).forEach(arr => { if (arr.includes(e.id)) cnt++; });
+    });
+    row.innerHTML = `
+      <div class="emp-avatar" style="background:${empColor(e)}">${e.initial}</div>
+      <div class="emp-meta">
+        <span class="emp-name">${e.name}</span>
+        <span class="emp-stats">${cnt} ca · ${monthLabel(currentMonth)}</span>
+      </div>
+      <button class="btn ghost tiny" data-id="${e.id}">Xóa</button>
+    `;
+    row.querySelector('button').onclick = async () => {
+      const ok = await confirmAction('Xóa nhân viên?', `Xóa "${e.name}" khỏi danh sách? Các đăng ký ca làm đã tồn tại sẽ vẫn được giữ lịch sử.`);
+      if (!ok) return;
+      state.employees = state.employees.filter(x => x.id !== e.id);
+      await saveState(); renderEmployees(); toast('Đã xóa nhân viên', 'ok');
+    };
+    list.appendChild(row);
+  });
+}
+
+/* =========================================================
+   EVENT HANDLERS
+   ========================================================= */
+function bindEvents() {
+  // Month/week nav
+  document.getElementById('prevMonth').onclick = () => { currentWeek.setDate(currentWeek.getDate() - 7); renderDashboard(); };
+  document.getElementById('nextMonth').onclick = () => { currentWeek.setDate(currentWeek.getDate() + 7); renderDashboard(); };
+  document.getElementById('todayBtn').onclick = () => { currentWeek = new Date(); renderDashboard(); };
+
+  // Check-in
+  document.getElementById('ciDate').onchange = refreshCheckinEmpList;
+  document.getElementById('ciShift').onchange = refreshCheckinEmpList;
+
+  document.getElementById('btnStart').onclick = async () => {
+    const date = document.getElementById('ciDate').value;
+    const shift = document.getElementById('ciShift').value;
+    const empId = document.getElementById('ciEmp').value;
+    if (!empId) { toast('Chọn nhân viên trước', 'err'); return; }
+    const e = empById(empId);
+    const ok = await confirmAction('Bắt đầu ca làm?', `Xác nhận ${e.name} bắt đầu Ca ${shift} ngày ${date} lúc ${nowHM()}?`);
+    if (!ok) return;
+    if (!state.actuals[date]) state.actuals[date] = {};
+    if (!state.actuals[date][shift]) state.actuals[date][shift] = {};
+    state.actuals[date][shift][empId] = { ...(state.actuals[date][shift][empId]||{}), start: nowHM(), startISO: nowISO() };
+    await saveState(); toast(`✓ ${e.name} bắt đầu Ca ${shift}`, 'ok'); renderDashboard();
+  };
+  document.getElementById('btnEnd').onclick = async () => {
+    const date = document.getElementById('ciDate').value;
+    const shift = document.getElementById('ciShift').value;
+    const empId = document.getElementById('ciEmp').value;
+    if (!empId) { toast('Chọn nhân viên trước', 'err'); return; }
+    const e = empById(empId);
+    const cur = ((state.actuals[date]||{})[shift]||{})[empId];
+    if (!cur || !cur.start) {
+      const proceed = await confirmAction('Chưa có giờ bắt đầu', `${e.name} chưa bấm bắt đầu. Vẫn ghi kết thúc?`);
+      if (!proceed) return;
+    } else {
+      const ok = await confirmAction('Kết thúc ca làm?', `Xác nhận ${e.name} kết thúc Ca ${shift} ngày ${date} lúc ${nowHM()}?`);
+      if (!ok) return;
+    }
+    if (!state.actuals[date]) state.actuals[date] = {};
+    if (!state.actuals[date][shift]) state.actuals[date][shift] = {};
+    state.actuals[date][shift][empId] = { ...(state.actuals[date][shift][empId]||{}), end: nowHM(), endISO: nowISO() };
+    await saveState(); toast(`✓ ${e.name} kết thúc Ca ${shift}`, 'ok'); renderDashboard();
+  };
+
+  // Employee add
+  document.getElementById('btnAddEmp').onclick = async () => {
+    const name = document.getElementById('empName').value.trim();
+    let initial = document.getElementById('empInitial').value.trim().toUpperCase();
+    if (!name) { toast('Nhập tên trước', 'err'); return; }
+    if (!initial) {
+      const parts = name.split(/\s+/);
+      initial = parts[parts.length - 1].charAt(0).toUpperCase();
+    }
+    state.employees.push({
+      id: uid(), name, initial,
+      colorIdx: state.employees.length
+    });
+    await saveState();
+    document.getElementById('empName').value = ''; document.getElementById('empInitial').value = '';
+    renderEmployees(); toast('Đã thêm ' + name, 'ok');
+  };
+
+  // Register tab — visual grid
+  document.getElementById('regEmp').onchange = (e) => { localStorage.setItem('ui_regEmp', e.target.value); renderRegisterGrid(); };
+  document.getElementById('regMonth').onchange = (e) => { localStorage.setItem('ui_regMonth', e.target.value); renderRegisterGrid(); };
+  document.getElementById('btnFillWeekday').onclick = () => bulkFillByWeekday(false);
+  document.getElementById('btnFillAll').onclick = () => bulkFillByWeekday(true);
+  document.getElementById('btnClearEmp').onclick = clearAllShiftsOfEmp;
+
+  // Report
+  document.getElementById('reportMonth').onchange = (e) => {
+    localStorage.setItem('ui_reportMonth', e.target.value);
+    renderReportTab();
+  };
+
+  // Settings
+  document.getElementById('btnExportCsvReg').onclick = exportCsvRegistrations;
+  document.getElementById('btnExportCsvActual').onclick = exportCsvActuals;
+  document.getElementById('btnExportJson').onclick = exportJson;
+  document.getElementById('importJson').onchange = importJson;
+  document.getElementById('btnResetAll').onclick = async () => {
+    const ok = await confirmAction('Xóa toàn bộ data?', 'Hành động này không thể hoàn tác. Bạn có chắc?');
+    if (!ok) return;
+    state = { employees: [], registrations: {}, actuals: {}, gasUrl: '' };
+    await saveState();
+    toast('Đã reset', 'ok');
+    location.reload();
+  };
+  document.getElementById('gasUrl').onchange = async (e) => { state.gasUrl = e.target.value.trim(); await saveState(); };
+  document.getElementById('btnSyncUp').onclick = gasSyncUp;
+  document.getElementById('btnSyncDown').onclick = gasSyncDown;
+  document.getElementById('gasCode').textContent = GAS_TEMPLATE;
+}
+
+/* =========================================================
+   EXPORT / IMPORT
+   ========================================================= */
+function downloadFile(name, content, type='text/csv;charset=utf-8') {
+  const blob = new Blob(['\uFEFF' + content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportCsvRegistrations() {
+  let csv = 'Ngày,Thứ,Ca,Giờ bắt đầu,Giờ kết thúc,Nhân viên\n';
+  Object.entries(state.registrations).sort().forEach(([date, shifts]) => {
+    const dow = DAY_LABELS[getDayIdx(parseDate(date))];
+    Object.entries(shifts).forEach(([sid, arr]) => {
+      arr.forEach(empId => {
+        const e = empById(empId);
+        csv += `${date},${dow},Ca ${sid},${SHIFTS[sid].start},${SHIFTS[sid].end},"${e?.name||'(đã xóa)'}"\n`;
+      });
+    });
+  });
+  downloadFile('dang-ky-ca-' + monthStr(currentMonth) + '.csv', csv);
+}
+
+function exportCsvActuals() {
+  let csv = 'Ngày,Thứ,Ca,Nhân viên,Giờ kế hoạch (BĐ-KT),Thực tế bắt đầu,Thực tế kết thúc\n';
+  Object.entries(state.actuals).sort().forEach(([date, shifts]) => {
+    const dow = DAY_LABELS[getDayIdx(parseDate(date))];
+    Object.entries(shifts).forEach(([sid, emps]) => {
+      Object.entries(emps).forEach(([empId, info]) => {
+        const e = empById(empId);
+        csv += `${date},${dow},Ca ${sid},"${e?.name||'(đã xóa)'}",${SHIFTS[sid].start}-${SHIFTS[sid].end},${info.start||''},${info.end||''}\n`;
+      });
+    });
+  });
+  downloadFile('thuc-te-ca-' + monthStr(currentMonth) + '.csv', csv);
+}
+
+function exportJson() {
+  downloadFile('shift-manager-backup-' + Date.now() + '.json', JSON.stringify(state, null, 2), 'application/json');
+}
+
+async function importJson(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const text = await file.text();
+  try {
+    const data = JSON.parse(text);
+    const ok = await confirmAction('Ghi đè dữ liệu?', 'Import sẽ thay thế toàn bộ data hiện tại. Tiếp tục?');
+    if (!ok) { e.target.value = ''; return; }
+    state = Object.assign({ employees: [], registrations: {}, actuals: {}, gasUrl: '' }, data);
+    await saveState();
+    toast('Đã import', 'ok');
+    location.reload();
+  } catch(err) { toast('File không hợp lệ', 'err'); }
+}
+
+/* =========================================================
+   GOOGLE APPS SCRIPT SYNC (optional)
+   ========================================================= */
+async function gasSyncUp() {
+  if (!state.gasUrl) { toast('Chưa cấu hình URL', 'err'); return; }
+  try {
+    toast('Đang đẩy lên Sheets…', 'ok');
+    const res = await fetch(state.gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' }, // Avoid CORS preflight
+      body: JSON.stringify({ action: 'save', data: state })
+    });
+    const j = await res.json();
+    if (j.ok) toast('✓ Đã đẩy lên Sheets', 'ok'); else toast('Lỗi: ' + j.error, 'err');
+  } catch(e) { toast('Lỗi sync: ' + e.message, 'err'); }
+}
+async function gasSyncDown() {
+  if (!state.gasUrl) { toast('Chưa cấu hình URL', 'err'); return; }
+  try {
+    toast('Đang tải về…', 'ok');
+    const res = await fetch(state.gasUrl + '?action=load');
+    const j = await res.json();
+    if (j.ok && j.data) {
+      const ok = await confirmAction('Ghi đè data từ Sheets?', 'Tiếp tục sẽ thay thế dữ liệu local.');
+      if (!ok) return;
+      state = Object.assign({ employees: [], registrations: {}, actuals: {}, gasUrl: state.gasUrl }, j.data);
+      await saveState(); toast('✓ Đã tải về', 'ok'); location.reload();
+    } else toast('Lỗi: ' + (j.error||'no data'), 'err');
+  } catch(e) { toast('Lỗi sync: ' + e.message, 'err'); }
+}
+
+const GAS_TEMPLATE = `// File: Code.gs trên Google Apps Script
+// 1. Tạo Google Sheet mới, copy ID từ URL
+// 2. Mở Extensions → Apps Script, dán code này
+// 3. Thay SHEET_ID bên dưới
+// 4. Deploy → New deployment → Web app
+//    Execute as: Me  | Who has access: Anyone
+// 5. Copy URL, dán vào ô "Apps Script Web App URL"
+
+const SHEET_ID = 'PASTE_SHEET_ID_HERE';
+const TAB = 'data';
+
+function doGet(e) {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  let sheet = ss.getSheetByName(TAB);
+  if (!sheet) sheet = ss.insertSheet(TAB);
+  const v = sheet.getRange('A1').getValue();
+  if (!v) return out({ ok: true, data: null });
+  try { return out({ ok: true, data: JSON.parse(v) }); }
+  catch(err) { return out({ ok: false, error: 'corrupt' }); }
+}
+
+function doPost(e) {
+  const body = JSON.parse(e.postData.contents);
+  if (body.action === 'save') {
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    let sheet = ss.getSheetByName(TAB);
+    if (!sheet) sheet = ss.insertSheet(TAB);
+    sheet.getRange('A1').setValue(JSON.stringify(body.data));
+    return out({ ok: true });
+  }
+  return out({ ok: false, error: 'unknown action' });
+}
+
+function out(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+/* =========================================================
+   INIT
+   ========================================================= */
+(async function init() {
+  await loadState();
+  renderTabs();
+  bindEvents();
+  renderDashboard();
+  renderEmployees();
+  renderRegisterTab();
+
+  const savedTab = localStorage.getItem('ui_activeTab');
+  if (savedTab) {
+    const btn = document.querySelector(`.tab[data-tab="${savedTab}"]`);
+    if (btn) btn.click();
+  }
+})();
+</script>
+
+</body>
+</html>
